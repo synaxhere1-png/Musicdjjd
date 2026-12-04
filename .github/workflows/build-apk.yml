@@ -32,6 +32,14 @@ jobs:
 
     - name: Setup Android SDK
       uses: android-actions/setup-android@v3
+      with:
+        api-level: 33
+        build-tools: 33.0.2
+        cmdline-tools-version: latest
+
+    - name: Accept Android Licenses
+      run: |
+        yes | sdkmanager --licenses || true
 
     - name: Build PWA / Web Assets for Android
       run: |
