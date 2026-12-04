@@ -19,7 +19,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          # No npm cache here: the source ZIP does not include package-lock.json.
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -30,13 +29,18 @@ jobs:
       - name: Install dependencies
         run: npm install --legacy-peer-deps
 
+      - name: Verify Capacitor CLI
+        run: |
+          npm ls @capacitor/core @capacitor/android @capacitor/cli
+          test -x node_modules/.bin/cap
+
       - name: Build website
         run: npm run build
 
       - name: Generate Android wrapper
         run: |
-          npx cap add android
-          npx cap sync android
+          ./node_modules/.bin/cap add android
+          ./node_modules/.bin/cap sync android
 
       - name: Build APK and AAB
         working-directory: android
