@@ -19,7 +19,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
+          # No npm cache here: the source ZIP does not include package-lock.json.
 
       - name: Set up Java
         uses: actions/setup-java@v4
