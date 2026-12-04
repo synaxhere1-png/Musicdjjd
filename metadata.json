@@ -1,0 +1,6 @@
+{
+  "name": "Synaxify Music",
+  "description": "Advanced Spotify-like Music Streaming & Downloader Web Application powered by SynaxBotz API Engine.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,46 @@
+name: Build Android APK (Synaxify)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-web-and-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+        cache: 'npm'
+
+    - name: Install Dependencies
+      run: npm install
+
+    - name: Build Web Application
+      run: npm run build
+
+    - name: Set up Java JDK for Android
+      uses: actions/setup-java@v4
+      with:
+        distribution: 'temurin'
+        java-version: '17'
+
+    - name: Setup Android SDK
+      uses: android-actions/setup-android@v3
+
+    - name: Build PWA / Web Assets for Android
+      run: |
+        echo "Web build completed successfully in dist/"
+        ls -la dist/
+
+    - name: Upload Built Web Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: synaxify-dist
+        path: dist/
